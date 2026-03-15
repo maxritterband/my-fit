@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lean Up">
+<meta name="theme-color" content="#0a0a08">
+<title>Lean Up — 7 Week Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a08;
+  --surface: #111110;
+  --surface2: #181816;
+  --surface3: #202020;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.13);
+  --text: #eae8e1;
+  --muted: #6e6c65;
+  --muted2: #4a4845;
+  --accent: #c8f542;
+  --accent-dim: rgba(200,245,66,0.12);
+  --accent2: #f5a623;
+  --accent2-dim: rgba(245,166,35,0.12);
+  --accent3: #42c8f5;
+  --accent3-dim: rgba(66,200,245,0.1);
+  --red: #f55142;
+  --red-dim: rgba(245,81,66,0.1);
+  --green: #4af07e;
+  --r: 14px;
+  --r-sm: 8px;
+  --nav-h: 58px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── NOISE TEXTURE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: var(--nav-h);
+  background: rgba(10,10,8,0.88);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 16px;
+  gap: 12px;
+}
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px; letter-spacing: 3px;
+  color: var(--accent); flex-shrink: 0;
+  text-shadow: 0 0 20px rgba(200,245,66,0.4);
+}
+.nav-scroll {
+  display: flex; gap: 2px;
+  overflow-x: auto; scrollbar-width: none; flex: 1;
+}
+.nav-scroll::-webkit-scrollbar { display: none; }
+.nav-tab {
+  padding: 6px 13px; border-radius: 999px;
+  border: none; background: transparent;
+  color: var(--muted); font-family: 'DM Sans', sans-serif;
+  font-size: 13px; font-weight: 500; cursor: pointer;
+  white-space: nowrap; transition: all .18s; flex-shrink: 0;
+}
+.nav-tab.active { background: var(--accent); color: #0a0a08; }
+.nav-tab:hover:not(.active) { color: var(--text); }
+.sync-btn {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 1px solid var(--border2); background: transparent;
+  color: var(--muted); font-size: 15px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: all .18s;
+}
+.sync-btn:hover { color: var(--accent3); border-color: var(--accent3); }
+.sync-btn.syncing { animation: spin 1s linear infinite; color: var(--accent3); }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── MAIN ── */
+main {
+  position: relative; z-index: 1;
+  padding-top: calc(var(--nav-h) + 16px);
+  padding-bottom: 60px;
+  max-width: 680px; margin: 0 auto;
+  padding-left: 16px; padding-right: 16px;
+}
+
+/* ── PAGES ── */
+.page { display: none; }
+.page.active { display: block; animation: pageIn .22s ease; }
+@keyframes pageIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── HERO ── */
+.hero { padding: 24px 0 20px; margin-bottom: 24px; }
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  letter-spacing: .16em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 8px;
+  display: flex; align-items: center; gap: 8px;
+}
+.hero-eyebrow::before { content: ''; width: 20px; height: 1px; background: var(--muted2); }
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 52px; line-height: .95; letter-spacing: 1px;
+  color: var(--text);
+}
+.hero-title em { color: var(--accent); font-style: normal; }
+.hero-sub { margin-top: 10px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+/* ── STATS ── */
+.stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
+.stat {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 14px 12px;
+}
+.stat-val { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: var(--accent); letter-spacing: .5px; line-height: 1; }
+.stat-lbl { font-family: 'DM Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-top: 4px; }
+
+/* ── SECTION TITLE ── */
+.stitle {
+  font-family: 'Bebas Neue', sans-serif; font-size: 13px;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--muted); margin: 24px 0 12px;
+  display: flex; align-items: center; gap: 10px;
+}
+.stitle::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+/* ── STREAK GRID ── */
+.streak-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 20px; }
+.streak-day {
+  aspect-ratio: 1; border-radius: var(--r-sm);
+  border: 1px solid var(--border); background: var(--surface);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  cursor: pointer; transition: all .15s; user-select: none;
+}
+.streak-day.done { background: var(--accent-dim); border-color: rgba(200,245,66,0.3); }
+.streak-day.rest { background: var(--accent3-dim); border-color: rgba(66,200,245,0.2); cursor: default; }
+.streak-day.today { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.sd-lbl { font-family: 'DM Mono', monospace; font-size: 8px; text-transform: uppercase; color: var(--muted); }
+.streak-day.done .sd-lbl { color: var(--accent); }
+.sd-icon { font-size: 14px; margin-top: 3px; }
+
+/* ── PROGRESS ── */
+.prog-wrap { margin-bottom: 14px; }
+.prog-head { display: flex; justify-content: space-between; margin-bottom: 7px; }
+.prog-lbl { font-size: 13px; font-weight: 500; }
+.prog-count { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--muted); }
+.prog-track { height: 5px; background: var(--surface2); border-radius: 999px; overflow: hidden; }
+.prog-fill { height: 100%; border-radius: 999px; transition: width .5s cubic-bezier(.4,0,.2,1); }
+
+/* ── ALERT / INFO BOX ── */
+.info-box {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 16px; margin-bottom: 12px;
+}
+.info-box.accent { border-left: 3px solid var(--accent); border-radius: 0 var(--r) var(--r) 0; }
+.info-box.warning { border-left: 3px solid var(--accent2); border-radius: 0 var(--r) var(--r) 0; }
+.info-box-title { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+.info-box-body { font-size: 13px; color: var(--muted); line-height: 1.7; }
+.info-box-body strong { color: var(--text); font-weight: 500; }
+
+/* ── DAY CARDS ── */
+.day-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); margin-bottom: 10px; overflow: hidden;
+  transition: border-color .2s;
+}
+.day-card.today-card { border-color: rgba(200,245,66,0.35); }
+.day-card.rest-card { border-color: rgba(66,200,245,0.2); }
+.day-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px; cursor: pointer; user-select: none;
+}
+.day-header:active { background: rgba(255,255,255,0.02); }
+.day-left { display: flex; align-items: center; gap: 12px; }
+.day-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted2); flex-shrink: 0; transition: all .2s; }
+.day-card.today-card .day-dot { background: var(--accent); box-shadow: 0 0 10px rgba(200,245,66,0.6); }
+.day-card.rest-card .day-dot { background: var(--accent3); }
+.day-card.done-card .day-dot { background: var(--green); }
+.day-label-sm { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.day-title-main { font-size: 14px; font-weight: 500; margin-top: 2px; }
+.day-right { display: flex; align-items: center; gap: 8px; }
+.pill {
+  font-size: 9px; font-family: 'DM Mono', monospace; text-transform: uppercase;
+  letter-spacing: .08em; padding: 3px 8px; border-radius: 999px; flex-shrink: 0;
+}
+.pill-push { background: var(--accent2-dim); color: var(--accent2); }
+.pill-pull { background: var(--accent3-dim); color: var(--accent3); }
+.pill-legs { background: var(--accent-dim); color: var(--accent); }
+.pill-full { background: var(--red-dim); color: var(--red); }
+.pill-rest { background: var(--accent3-dim); color: var(--accent3); }
+.chev { color: var(--muted2); font-size: 11px; transition: transform .2s; flex-shrink: 0; }
+.day-card.open .chev { transform: rotate(180deg); }
+
+.day-body { display: none; padding: 0 16px 16px; }
+.day-card.open .day-body { display: block; animation: bodyIn .18s ease; }
+@keyframes bodyIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ── EXERCISE ── */
+.ex-group { margin-bottom: 16px; }
+.ex-group-lbl {
+  font-family: 'DM Mono', monospace; font-size: 9px;
+  text-transform: uppercase; letter-spacing: .12em;
+  color: var(--accent); margin-bottom: 8px;
+  padding-bottom: 5px; border-bottom: 1px solid var(--border);
+}
+.ex-row {
+  display: flex; align-items: flex-start; gap: 11px;
+  padding: 9px 0; border-bottom: 1px solid var(--border);
+}
+.ex-row:last-child { border-bottom: none; }
+.ex-chk {
+  width: 22px; height: 22px; border-radius: 7px;
+  border: 1px solid var(--border2); background: transparent;
+  cursor: pointer; flex-shrink: 0; margin-top: 1px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .15s;
+}
+.ex-chk.done { background: var(--accent); border-color: var(--accent); }
+.ex-chk.done::after { content: '✓'; font-size: 12px; color: #0a0a08; font-weight: 700; }
+.ex-name { font-size: 14px; font-weight: 400; transition: color .15s; }
+.ex-chk.done ~ .ex-info .ex-name { color: var(--muted); text-decoration: line-through; }
+.ex-detail { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); margin-top: 2px; }
+.ex-note { font-size: 11px; color: var(--accent2); margin-top: 3px; font-style: italic; }
+
+/* ── CARDIO BLOCK ── */
+.cardio-strip {
+  background: var(--accent-dim); border: 1px solid rgba(200,245,66,0.18);
+  border-radius: var(--r-sm); padding: 11px 14px; margin-top: 12px;
+  display: flex; gap: 12px; align-items: flex-start;
+}
+.cardio-icon { font-size: 20px; flex-shrink: 0; }
+.cardio-title { font-size: 13px; font-weight: 500; color: var(--accent); }
+.cardio-sub { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.5; }
+
+/* ── COMPLETE BTN ── */
+.done-btn {
+  width: 100%; margin-top: 14px; padding: 12px;
+  border-radius: var(--r-sm); border: 1px solid var(--border2);
+  background: transparent; color: var(--muted);
+  font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+  cursor: pointer; transition: all .2s; letter-spacing: .02em;
+}
+.done-btn:hover { border-color: var(--accent); color: var(--accent); }
+.done-btn.completed { background: var(--accent-dim); border-color: rgba(200,245,66,0.4); color: var(--accent); }
+
+/* ── NUTRITION ── */
+.macro-section { display: flex; gap: 20px; align-items: center; margin-bottom: 20px; }
+.macro-ring { position: relative; width: 110px; height: 110px; flex-shrink: 0; }
+.macro-ring svg { transform: rotate(-90deg); }
+.macro-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); text-align: center; }
+.macro-cal { font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: var(--accent); line-height: 1; }
+.macro-cal-lbl { font-family: 'DM Mono', monospace; font-size: 9px; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+.macro-list { flex: 1; display: flex; flex-direction: column; gap: 11px; }
+.macro-row { display: flex; align-items: center; gap: 10px; }
+.macro-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.macro-name { font-size: 13px; font-weight: 500; flex: 1; }
+.macro-amount { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--muted); }
+
+.timing-row {
+  display: flex; gap: 14px; padding: 14px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); margin-bottom: 8px;
+}
+.timing-time { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--accent2); width: 68px; flex-shrink: 0; padding-top: 3px; line-height: 1.5; }
+.timing-name { font-size: 14px; font-weight: 500; margin-bottom: 3px; }
+.timing-detail { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.timing-pills { margin-top: 7px; display: flex; gap: 6px; flex-wrap: wrap; }
+.t-pill { font-family: 'DM Mono', monospace; font-size: 9px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border2); color: var(--muted); }
+
+/* ── MEALS ── */
+.meal-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); margin-bottom: 10px; overflow: hidden;
+}
+.meal-header { display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 16px; cursor: pointer; }
+.meal-header:active { background: rgba(255,255,255,0.02); }
+.meal-eyebrow { font-family: 'DM Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); margin-bottom: 4px; }
+.meal-title { font-size: 15px; font-weight: 500; }
+.meal-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.meal-body { display: none; padding: 0 16px 16px; }
+.meal-card.open .meal-body { display: block; }
+.meal-card.open .chev { transform: rotate(180deg); }
+
+.recipe-lbl { font-family: 'DM Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); margin: 14px 0 8px; padding-bottom: 5px; border-bottom: 1px solid var(--border); }
+.ing-row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.ing-row:last-child { border-bottom: none; }
+.ing-qty { font-family: 'DM Mono', monospace; color: var(--muted); }
+.step-row { display: flex; gap: 12px; padding: 8px 0; font-size: 13px; line-height: 1.65; }
+.step-n { font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: var(--accent); flex-shrink: 0; width: 18px; line-height: 1.1; }
+.step-txt { color: var(--muted); }
+
+/* ── GROCERY ── */
+.groc-filters { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 14px; }
+.gf-btn {
+  padding: 5px 11px; border-radius: 999px;
+  border: 1px solid var(--border2); background: transparent;
+  color: var(--muted); font-size: 11px; font-family: 'DM Mono', monospace;
+  cursor: pointer; text-transform: uppercase; letter-spacing: .07em; transition: all .15s;
+}
+.gf-btn.on { background: var(--surface2); border-color: var(--border2); color: var(--text); }
+
+.groc-cat-lbl {
+  font-family: 'Bebas Neue', sans-serif; font-size: 14px; letter-spacing: .15em;
+  color: var(--muted); margin: 16px 0 6px;
+  display: flex; align-items: center; gap: 8px;
+}
+.groc-cat-lbl::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.groc-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 9px 10px; border-radius: var(--r-sm);
+  cursor: pointer; transition: background .12s;
+}
+.groc-item:active { background: var(--surface); }
+.groc-item.chkd { opacity: 0.38; }
+.g-chk {
+  width: 19px; height: 19px; border-radius: 6px;
+  border: 1px solid var(--border2); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; transition: all .15s;
+}
+.groc-item.chkd .g-chk { background: var(--green); border-color: var(--green); }
+.groc-item.chkd .g-chk::after { content: '✓'; font-size: 10px; color: #0a0a08; font-weight: 700; }
+.g-name { flex: 1; font-size: 14px; }
+.groc-item.chkd .g-name { text-decoration: line-through; }
+.g-qty { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); }
+.groc-actions { display: flex; gap: 8px; margin-top: 16px; }
+.groc-action-btn {
+  flex: 1; padding: 10px; border-radius: var(--r-sm);
+  border: 1px solid var(--border); background: transparent;
+  color: var(--muted); font-size: 12px; cursor: pointer;
+  font-family: 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .08em;
+  transition: all .2s;
+}
+.groc-action-btn:hover { border-color: var(--red); color: var(--red); }
+
+/* ── TIPS ── */
+.tip-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 16px 18px; margin-bottom: 10px;
+}
+.tip-icon { font-size: 20px; margin-bottom: 8px; }
+.tip-title { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+.tip-body { font-size: 13px; color: var(--muted); line-height: 1.75; }
+.tip-body strong { color: var(--text); font-weight: 500; }
+.tip-callout {
+  margin-top: 10px; padding: 10px 13px;
+  background: var(--accent-dim); border-left: 2px solid var(--accent);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  font-size: 12px; color: var(--accent); line-height: 1.6;
+}
+
+/* ── SYNC MODAL ── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 500;
+  background: rgba(0,0,0,0.8); backdrop-filter: blur(8px);
+  display: flex; align-items: flex-end; justify-content: center;
+  padding: 20px; opacity: 0; pointer-events: none; transition: opacity .2s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--surface2); border: 1px solid var(--border2);
+  border-radius: var(--r); padding: 24px; width: 100%; max-width: 420px;
+  transform: translateY(20px); transition: transform .25s cubic-bezier(.4,0,.2,1);
+}
+.modal-overlay.open .modal { transform: translateY(0); }
+.modal-title { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 1px; margin-bottom: 6px; }
+.modal-sub { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 18px; }
+.modal-input {
+  width: 100%; padding: 12px 14px; border-radius: var(--r-sm);
+  border: 1px solid var(--border2); background: var(--surface);
+  color: var(--text); font-family: 'DM Mono', monospace; font-size: 14px;
+  outline: none; transition: border-color .15s; margin-bottom: 10px;
+}
+.modal-input:focus { border-color: var(--accent3); }
+.modal-input::placeholder { color: var(--muted2); }
+.modal-btn {
+  width: 100%; padding: 13px; border-radius: var(--r-sm);
+  border: none; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500;
+  transition: all .18s; margin-bottom: 8px;
+}
+.modal-btn.primary { background: var(--accent); color: #0a0a08; }
+.modal-btn.primary:hover { background: #d4f758; }
+.modal-btn.secondary { background: transparent; border: 1px solid var(--border2); color: var(--muted); }
+.modal-btn.secondary:hover { color: var(--text); border-color: var(--border2); }
+.modal-status { font-size: 12px; text-align: center; color: var(--muted); min-height: 18px; margin-top: 4px; font-family: 'DM Mono', monospace; }
+.modal-status.ok { color: var(--green); }
+.modal-status.err { color: var(--red); }
+.modal-divider { height: 1px; background: var(--border); margin: 16px 0; }
+.modal-section-title { font-family: 'DM Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: 10px; }
+
+/* ── SYNC STATUS BADGE ── */
+.sync-badge {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+  background: var(--surface2); border: 1px solid var(--border2);
+  border-radius: 999px; padding: 7px 16px;
+  font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted);
+  z-index: 300; opacity: 0; transition: opacity .3s; pointer-events: none;
+  white-space: nowrap;
+}
+.sync-badge.show { opacity: 1; }
+.sync-badge.ok { color: var(--green); border-color: rgba(74,240,126,0.3); }
+.sync-badge.err { color: var(--red); border-color: rgba(245,81,66,0.3); }
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-thumb { background: var(--surface2); border-radius: 999px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">LEAN UP</div>
+  <div class="nav-scroll">
+    <button class="nav-tab active" onclick="goPage('dashboard',this)">Dashboard</button>
+    <button class="nav-tab" onclick="goPage('workout',this)">Workout</button>
+    <button class="nav-tab" onclick="goPage('nutrition',this)">Nutrition</button>
+    <button class="nav-tab" onclick="goPage('meals',this)">Meals</button>
+    <button class="nav-tab" onclick="goPage('grocery',this)">Grocery</button>
+    <button class="nav-tab" onclick="goPage('tips',this)">Tips</button>
+  </div>
+  <button class="sync-btn" id="syncBtn" onclick="openSync()" title="Sync settings">⟳</button>
+</nav>
+
+<main>
+
+<!-- ── DASHBOARD ── -->
+<div id="page-dashboard" class="page active">
+  <div class="hero">
+    <div class="hero-eyebrow">7-week recomposition · strict mode</div>
+    <div class="hero-title">LEAN<br><em>UP.</em></div>
+    <div class="hero-sub">Body recomposition · 6'0" / 160 lbs · May target · stricter protocol</div>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat"><div class="stat-val">1,850</div><div class="stat-lbl">Cals/day</div></div>
+    <div class="stat"><div class="stat-val">170g+</div><div class="stat-lbl">Protein</div></div>
+    <div class="stat"><div class="stat-val" id="days-left">49</div><div class="stat-lbl">Days left</div></div>
+  </div>
+
+  <div class="stitle">This week</div>
+  <div class="streak-grid" id="streak-grid"></div>
+
+  <div class="prog-wrap">
+    <div class="prog-head"><span class="prog-lbl">Workouts completed this week</span><span class="prog-count" id="wk-ct">0 / 6</span></div>
+    <div class="prog-track"><div class="prog-fill" id="wk-bar" style="width:0%;background:var(--accent)"></div></div>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-head"><span class="prog-lbl">Overall plan progress</span><span class="prog-count" id="plan-ct">Week 1 of 7</span></div>
+    <div class="prog-track"><div class="prog-fill" id="plan-bar" style="width:2%;background:var(--accent2)"></div></div>
+  </div>
+
+  <div class="stitle">Today</div>
+  <div id="today-wrap"></div>
+
+  <div class="stitle">Non-negotiables</div>
+  <div class="info-box accent">
+    <div class="info-box-title">Daily protocol</div>
+    <div class="info-box-body">
+      <strong>Hit 170g protein</strong> — this is the #1 driver. Everything else is secondary.<br>
+      <strong>No alcohol</strong> for 7 weeks. This is the single highest-ROI change available.<br>
+      <strong>7+ hours sleep</strong> — cortisol from poor sleep directly stores fat in the lower abdomen.<br>
+      <strong>8,000–10,000 steps</strong> daily. Download a step counter. Walk between classes.
+    </div>
+  </div>
+  <div class="info-box warning">
+    <div class="info-box-body">
+      <strong>Stricter calorie target (1,850):</strong> This is a ~300-400 cal deficit. Keep protein high — carbs and fat take the cut, not protein. If energy crashes hard, add 100 cals from protein sources only.
+    </div>
+  </div>
+</div>
+
+<!-- ── WORKOUT ── -->
+<div id="page-workout" class="page">
+  <div class="hero">
+    <div class="hero-eyebrow">Push / Pull / Legs · 6 days</div>
+    <div class="hero-title">WORK<br><em>OUT.</em></div>
+    <div class="hero-sub">Progressive overload every 1–2 weeks · 25 min cardio on key days</div>
+  </div>
+  <div class="stitle">Weekly split</div>
+  <div id="workout-list"></div>
+</div>
+
+<!-- ── NUTRITION ── -->
+<div id="page-nutrition" class="page">
+  <div class="hero">
+    <div class="hero-eyebrow">Strict deficit · high protein</div>
+    <div class="hero-title">NUTRI<br><em>TION.</em></div>
+    <div class="hero-sub">1,850 cal · protein-first · carb timing matters</div>
+  </div>
+
+  <div class="stitle">Daily macros</div>
+  <div class="macro-section">
+    <div class="macro-ring">
+      <svg width="110" height="110" viewBox="0 0 110 110">
+        <circle cx="55" cy="55" r="46" fill="none" stroke="#1a1a17" stroke-width="11"/>
+        <circle cx="55" cy="55" r="46" fill="none" stroke="#c8f542" stroke-width="11" stroke-dasharray="115 174" stroke-linecap="round"/>
+        <circle cx="55" cy="55" r="46" fill="none" stroke="#f5a623" stroke-width="11" stroke-dasharray="83 289" stroke-dashoffset="-115" stroke-linecap="round"/>
+        <circle cx="55" cy="55" r="46" fill="none" stroke="#42c8f5" stroke-width="11" stroke-dasharray="51 289" stroke-dashoffset="-198" stroke-linecap="round"/>
+      </svg>
+      <div class="macro-center">
+        <div class="macro-cal">1850</div>
+        <div class="macro-cal-lbl">cal/day</div>
+      </div>
+    </div>
+    <div class="macro-list">
+      <div class="macro-row"><div class="macro-dot" style="background:var(--accent)"></div><div class="macro-name">Protein</div><div class="macro-amount">170–180g</div></div>
+      <div class="macro-row"><div class="macro-dot" style="background:var(--accent2)"></div><div class="macro-name">Carbs</div><div class="macro-amount">175–195g</div></div>
+      <div class="macro-row"><div class="macro-dot" style="background:var(--accent3)"></div><div class="macro-name">Fat</div><div class="macro-amount">45–55g</div></div>
+    </div>
+  </div>
+
+  <div class="stitle">Meal timing</div>
+  <div class="timing-row">
+    <div class="timing-time">7–8 AM</div>
+    <div><div class="timing-name">Breakfast</div><div class="timing-detail">Non-fat Greek yogurt (1 cup) + berries + chia seeds. No granola — swap for berries to cut ~150 cal and sugar.</div><div class="timing-pills"><span class="t-pill">~280 cal</span><span class="t-pill">25g protein</span><span class="t-pill">No cooking</span></div></div>
+  </div>
+  <div class="timing-row">
+    <div class="timing-time">12–1 PM</div>
+    <div><div class="timing-name">Lunch (prepped)</div><div class="timing-detail">Protein bowl from Sunday/Wednesday batch. Lean protein over rice with veg. Portion 1 cup rice max.</div><div class="timing-pills"><span class="t-pill">~480 cal</span><span class="t-pill">42g protein</span><span class="t-pill">From fridge</span></div></div>
+  </div>
+  <div class="timing-row">
+    <div class="timing-time">Pre-gym</div>
+    <div><div class="timing-name">Pre-workout</div><div class="timing-detail">Banana + half cup Greek yogurt, or 1 rice cake + PB. 30–45 min before. Small — just enough to fuel.</div><div class="timing-pills"><span class="t-pill">~180 cal</span><span class="t-pill">12g protein</span><span class="t-pill">Carb-forward</span></div></div>
+  </div>
+  <div class="timing-row">
+    <div class="timing-time">Post-gym ★</div>
+    <div><div class="timing-name">Post-workout meal</div><div class="timing-detail">Most important meal. Protein-forward within 60 min. Chicken + rice. No exceptions on rest days skip or halve the carbs.</div><div class="timing-pills"><span class="t-pill">~480 cal</span><span class="t-pill">45g protein</span><span class="t-pill">Within 60 min</span></div></div>
+  </div>
+  <div class="timing-row">
+    <div class="timing-time">7–8 PM</div>
+    <div><div class="timing-name">Dinner</div><div class="timing-detail">Second prepped meal. Biggest protein hit. Keep carbs moderate — no late-night rice mountains.</div><div class="timing-pills"><span class="t-pill">~430 cal</span><span class="t-pill">45g protein</span><span class="t-pill">Light on carbs</span></div></div>
+  </div>
+
+  <div class="stitle">Strict cuts</div>
+  <div class="info-box">
+    <div class="info-box-body">
+      <strong>Eliminate:</strong> Alcohol (fully, 7 weeks), granola (swap berries), juice/soda, late-night high-carb snacking, ultra-processed "low cal" foods.<br><br>
+      <strong>Limit:</strong> Caffeine after 2pm (fragments sleep), eating out unless you control the protein/portions.<br><br>
+      <strong>Drink:</strong> 3+ liters water daily. Herbal tea at night instead of snacking.
+    </div>
+  </div>
+</div>
+
+<!-- ── MEALS ── -->
+<div id="page-meals" class="page">
+  <div class="hero">
+    <div class="hero-eyebrow">Asian-style · batch cook Sun + Wed</div>
+    <div class="hero-title">MEAL<br><em>PREP.</em></div>
+    <div class="hero-sub">Cook once, eat 4–5 days · high protein · rotate sauces for variety</div>
+  </div>
+  <div class="stitle">Batch recipes</div>
+  <div id="meals-list"></div>
+</div>
+
+<!-- ── GROCERY ── -->
+<div id="page-grocery" class="page">
+  <div class="hero">
+    <div class="hero-eyebrow">Weekly shop · tap to check off</div>
+    <div class="hero-title">GROC<br><em>ERY.</em></div>
+    <div class="hero-sub">Everything needed for 1 week of the meal plan</div>
+  </div>
+  <div class="groc-filters" id="groc-filters"></div>
+  <div id="groc-list"></div>
+  <div class="groc-actions">
+    <button class="groc-action-btn" onclick="clearGrocery()">Clear checked</button>
+    <button class="groc-action-btn" onclick="checkAllGrocery()" style="hover-color:var(--accent)">Check all</button>
+  </div>
+</div>
+
+<!-- ── TIPS ── -->
+<div id="page-tips" class="page">
+  <div class="hero">
+    <div class="hero-eyebrow">What actually moves the needle</div>
+    <div class="hero-title">TIPS <em>&<br>STRATEGY.</em></div>
+    <div class="hero-sub">Evidence-based priorities for 7-week recomposition</div>
+  </div>
+
+  <div class="stitle">The playbook</div>
+
+  <div class="tip-card">
+    <div class="tip-icon">🎯</div>
+    <div class="tip-title">Lower belly fat — the real protocol</div>
+    <div class="tip-body">This area responds to: sustained caloric deficit over weeks (not days), sleep quality — poor sleep spikes cortisol which <em>directly</em> promotes lower ab fat storage — reducing and ideally eliminating alcohol, and core exercises that build the transverse abdominis: <strong>hollow body holds, dead bugs, planks</strong>. These tighten the waistline from the inside out.</div>
+    <div class="tip-callout">Gymnastics background = real advantage. Hollow body holds and L-sits are more effective for visible core definition than any amount of crunches — and you already have the motor patterns most people spend months building.</div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-icon">🚫</div>
+    <div class="tip-title">Alcohol — full stop for 7 weeks</div>
+    <div class="tip-body">Alcohol pauses fat oxidation <em>completely</em> while it's in your system — your body prioritizes metabolizing it over everything else. It spikes cortisol, disrupts sleep architecture even when you feel like you slept fine, and adds empty calories on top. Cutting it fully for 7 weeks is probably the single highest-ROI dietary change available.</div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-icon">🚶</div>
+    <div class="tip-title">Walking — 8,000–10,000 steps daily</div>
+    <div class="tip-body">Walking burns ~100–150 cal per 30 min without touching muscle glycogen or requiring recovery. Over 7 weeks at 10k steps daily, this adds up to a meaningful additional deficit. It also blunts cortisol meaningfully. Download a step counter. Walk everywhere. This is passive fat loss.</div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-icon">🪜</div>
+    <div class="tip-title">Stair climber — upgraded protocol</div>
+    <div class="tip-body">25 minutes on 3+ days per week (up from 15). Post-lift, glycogen is partially depleted so more energy comes from fat. <strong>Don't hold the rails</strong> — it cuts the effort by 30%+. Aim for a pace where you can barely hold a conversation. Every 2 minutes, do a 30-second sprint, then recover.</div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-icon">😴</div>
+    <div class="tip-title">Sleep is the hidden lever</div>
+    <div class="tip-body">Below 7 hours measurably increases cortisol, which stores fat preferentially in the lower abdomen and blunts muscle protein synthesis overnight. Aim for 7.5 hours. <strong>No caffeine after 2pm</strong> — even if you feel like you sleep fine on it, late caffeine fragments deep sleep stages.</div>
+    <div class="tip-callout">Sleep + no alcohol together are probably responsible for more lower belly recomposition than any specific exercise.</div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-icon">📈</div>
+    <div class="tip-title">Progressive overload — every session</div>
+    <div class="tip-body">Add 2.5–5 lbs to main lifts every 1–2 weeks. Write down what you lifted. Same weight every week = same body. The progressive challenge is the stimulus that triggers muscle adaptation. If a lift stalls, add a rep before adding weight.</div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-icon">📅</div>
+    <div class="tip-title">Timeline — what to expect week by week</div>
+    <div class="tip-body"><strong>Weeks 1–2:</strong> Adjustment. Some water weight drops. Energy may fluctuate. Don't evaluate results yet.<br><strong>Weeks 3–4:</strong> Lifts progress noticeably. Slight visible change. Waistline starts to tighten.<br><strong>Weeks 5–7:</strong> Most dramatic results. Lower belly flattens as cumulative deficit compounds and muscle definition sharpens. This is when it becomes visible.</div>
+  </div>
+</div>
+
+</main>
+
+<!-- ── SYNC MODAL ── -->
+<div class="modal-overlay" id="syncModal" onclick="if(event.target===this)closeSync()">
+  <div class="modal">
+    <div class="modal-title">Sync Settings</div>
+    <div class="modal-sub">Connect a sync code to keep your progress in sync across phone and laptop. Your code is private — only share it with yourself.</div>
+
+    <div id="sync-setup-section">
+      <div class="modal-section-title">Your sync code</div>
+      <input class="modal-input" id="sync-code-input" placeholder="Enter or paste your sync code" autocomplete="off" spellcheck="false">
+      <button class="modal-btn primary" onclick="connectSync()">Connect</button>
+      <button class="modal-btn secondary" onclick="createSync()">Create new code for me</button>
+    </div>
+
+    <div class="modal-divider"></div>
+    <div id="sync-current-section" style="display:none">
+      <div class="modal-section-title">Connected</div>
+      <div style="font-family:'DM Mono',monospace;font-size:13px;color:var(--accent3);word-break:break-all;margin-bottom:12px" id="sync-current-code"></div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:12px">Copy this code and enter it on your other devices to sync progress.</div>
+      <button class="modal-btn primary" onclick="pushSync()">Push my progress to cloud</button>
+      <button class="modal-btn secondary" onclick="pullSync()">Pull latest from cloud</button>
+      <button class="modal-btn secondary" onclick="disconnectSync()" style="margin-top:4px;color:var(--red)">Disconnect</button>
+    </div>
+
+    <div class="modal-status" id="sync-status"></div>
+    <button class="modal-btn secondary" onclick="closeSync()" style="margin-top:8px">Close</button>
+  </div>
+</div>
+
+<div class="sync-badge" id="sync-badge"></div>
+
+<script>
+// ══════════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════════
+
+const DAYS = [
+  {
+    day:'Monday', badge:'push', label:'Push',
+    title:'Chest · Shoulders · Triceps',
+    groups:[
+      {lbl:'Main lifts', exs:[
+        {n:'Bench Press', s:'4 × 8', note:'Add 5 lbs every 2 weeks — log it'},
+        {n:'Incline Dumbbell Press', s:'3 × 10'},
+        {n:'Overhead Press', s:'3 × 8', note:'Seated or standing'},
+      ]},
+      {lbl:'Isolation', exs:[
+        {n:'Lateral Raises', s:'3 × 15'},
+        {n:'Tricep Pushdowns (cable)', s:'3 × 12'},
+        {n:'Cable Flyes', s:'3 × 12'},
+        {n:'Overhead Tricep Extension', s:'2 × 15'},
+      ]},
+    ],
+    cardio:'25 min stair climber · no rail-holding · 30s sprint every 2 min'
+  },
+  {
+    day:'Tuesday', badge:'pull', label:'Pull',
+    title:'Back · Biceps',
+    groups:[
+      {lbl:'Main lifts', exs:[
+        {n:'Pull-ups', s:'4 × max', note:'Full extension — use your gymnastics form'},
+        {n:'Bent-over Barbell Rows', s:'4 × 8'},
+        {n:'Seated Cable Rows', s:'3 × 10'},
+      ]},
+      {lbl:'Isolation', exs:[
+        {n:'Face Pulls', s:'3 × 15', note:'Rear delt health — do not skip'},
+        {n:'Dumbbell Curls', s:'3 × 12'},
+        {n:'Hammer Curls', s:'2 × 12'},
+        {n:'Lat Pulldowns (wide grip)', s:'2 × 12'},
+      ]},
+    ],
+    cardio:'15 min stair climber'
+  },
+  {
+    day:'Wednesday', badge:'legs', label:'Legs + Core',
+    title:'Legs · Core Finisher',
+    groups:[
+      {lbl:'Legs', exs:[
+        {n:'Barbell Squats', s:'4 × 8', note:'Add 5 lbs every 2 weeks'},
+        {n:'Romanian Deadlifts', s:'3 × 10'},
+        {n:'Leg Press', s:'3 × 12'},
+        {n:'Calf Raises', s:'4 × 15'},
+      ]},
+      {lbl:'Core finisher — 4 days/week', exs:[
+        {n:'Hanging Leg Raises', s:'3 × 15', note:'Lower ab focus — controlled descent'},
+        {n:'Hollow Body Hold', s:'3 × 35s', note:'Gymnastics carry-over — squeeze hard'},
+        {n:'Ab Wheel Rollouts', s:'3 × 10'},
+        {n:'Plank', s:'3 × 50s'},
+        {n:'Dead Bugs', s:'3 × 10/side'},
+      ]},
+    ],
+    cardio:'25 min stair climber'
+  },
+  {
+    day:'Thursday', badge:'push', label:'Push Hypertrophy',
+    title:'Chest · Shoulders · Triceps (12–15 reps)',
+    groups:[
+      {lbl:'Hypertrophy focus', exs:[
+        {n:'Dumbbell Flyes', s:'4 × 13'},
+        {n:'Cable Crossovers', s:'3 × 15'},
+        {n:'Arnold Press', s:'3 × 12'},
+        {n:'Incline Lateral Raises', s:'3 × 15'},
+        {n:'Overhead Tricep Extension', s:'3 × 15'},
+        {n:'Tricep Dips', s:'3 × max'},
+      ]},
+    ],
+    cardio:'25 min stair climber · sprint intervals'
+  },
+  {
+    day:'Friday', badge:'pull', label:'Pull + Core',
+    title:'Back · Biceps · Core (Hypertrophy)',
+    groups:[
+      {lbl:'Hypertrophy pull', exs:[
+        {n:'Lat Pulldowns', s:'4 × 13'},
+        {n:'Cable Rows (wide grip)', s:'3 × 13'},
+        {n:'Rear Delt Flyes', s:'3 × 15'},
+        {n:'Incline Dumbbell Curls', s:'3 × 13'},
+        {n:'Hammer Curls', s:'2 × 15'},
+      ]},
+      {lbl:'Core circuit', exs:[
+        {n:'L-sit Hold (parallettes or dip bars)', s:'3 × 20s', note:'Gymnastics advantage — build time'},
+        {n:'Bicycle Crunches', s:'3 × 22'},
+        {n:'Reverse Crunches', s:'3 × 16'},
+        {n:'Hollow Body Hold', s:'3 × 35s'},
+      ]},
+    ],
+    cardio:'15 min stair climber'
+  },
+  {
+    day:'Saturday', badge:'full', label:'Full Body',
+    title:'Heavy Compounds · Full Body',
+    groups:[
+      {lbl:'Heavy day', exs:[
+        {n:'Deadlifts', s:'4 × 5', note:'Heaviest lift of the week — log every set'},
+        {n:'Goblet Squats', s:'3 × 12'},
+        {n:'Walking Lunges', s:'3 × 10/side'},
+        {n:'Hip Thrusts', s:'3 × 13'},
+        {n:'Single-arm DB Row', s:'3 × 10/side'},
+      ]},
+    ],
+    cardio:'25 min stair climber OR 35 min brisk outdoor walk'
+  },
+  {
+    day:'Sunday', badge:'rest', label:'Rest',
+    title:'Active Recovery · Meal Prep Day',
+    groups:[],
+    cardio:'35–45 min easy walk. Stretch. Prep Sunday batch. No gym.',
+    isRest:true
+  }
+];
+
+const MEALS = [
+  {
+    eyebrow:'Batch 1 · Sun or Wed',
+    title:'Teriyaki Chicken Bowls',
+    meta:'~500 cal · 45g protein · 5 meals/batch',
+    ings:[
+      {n:'Chicken thighs, boneless skinless',q:'2.5 lbs'},
+      {n:'Low-sodium soy sauce',q:'¼ cup'},
+      {n:'Mirin',q:'3 tbsp'},
+      {n:'Garlic, minced',q:'5 cloves'},
+      {n:'Fresh ginger, grated',q:'1 tbsp'},
+      {n:'Sesame oil',q:'1 tsp'},
+      {n:'Honey',q:'1 tbsp'},
+      {n:'Brown or jasmine rice',q:'3 cups dry'},
+      {n:'Broccoli or edamame',q:'2–3 cups'},
+    ],
+    steps:[
+      'Whisk soy sauce, mirin, garlic, ginger, sesame oil, and honey. Marinate chicken at least 30 min.',
+      'Cook rice in a rice cooker or pot per package directions.',
+      'Pan-sear chicken over medium-high 6 min per side, or bake at 400°F for 22–25 min.',
+      'Rest chicken 5 min, then slice.',
+      'Steam broccoli or microwave edamame.',
+      'Portion into 5 containers: rice base, sliced chicken on top, veg on side. Refrigerate up to 5 days.',
+    ]
+  },
+  {
+    eyebrow:'Batch 2 · rotate with batch 1',
+    title:'Korean Ground Beef Bulgogi Bowls',
+    meta:'~520 cal · 41g protein · 5 meals/batch',
+    ings:[
+      {n:'Ground beef 90/10',q:'2 lbs'},
+      {n:'Low-sodium soy sauce',q:'3 tbsp'},
+      {n:'Gochujang paste',q:'1–2 tbsp'},
+      {n:'Sesame oil',q:'1 tbsp'},
+      {n:'Brown sugar',q:'1 tbsp'},
+      {n:'Garlic, minced',q:'4 cloves'},
+      {n:'Green onions',q:'4 stalks'},
+      {n:'Jasmine rice',q:'3 cups dry'},
+      {n:'Kimchi or pickled cucumber',q:'1 cup'},
+    ],
+    steps:[
+      'Mix soy sauce, gochujang, sesame oil, sugar, and garlic into sauce.',
+      'Brown beef over medium-high in a large pan, breaking it up. Drain excess fat.',
+      'Add sauce, stir to coat. Cook 2–3 more minutes.',
+      'Stir in green onions off the heat.',
+      'Portion over rice with kimchi or pickled cucumber on the side.',
+    ]
+  },
+  {
+    eyebrow:'Batch 3 · leanest option',
+    title:'Thai Basil Ground Turkey',
+    meta:'~440 cal · 43g protein · leaner · 5 meals/batch',
+    ings:[
+      {n:'Ground turkey 93/7',q:'2 lbs'},
+      {n:'Fish sauce',q:'2 tbsp'},
+      {n:'Oyster sauce',q:'2 tbsp'},
+      {n:'Low-sodium soy sauce',q:'1 tbsp'},
+      {n:'Garlic, minced',q:'5 cloves'},
+      {n:'Thai red chili or chili flakes',q:'1–2 peppers'},
+      {n:'Fresh basil (or dried Thai basil)',q:'1 cup'},
+      {n:'Jasmine rice',q:'3 cups dry'},
+      {n:'Eggs (soft-boiled)',q:'5 eggs'},
+    ],
+    steps:[
+      'Mix fish sauce, oyster sauce, soy sauce into a bowl and set aside.',
+      'Sauté garlic and chili in a little oil over high heat until fragrant, ~1 min.',
+      'Add turkey, break up and cook until browned through.',
+      'Add sauce, stir well. Cook 3–4 min until mostly dry.',
+      'Off heat, fold in basil until just wilted.',
+      'Soft-boil eggs 7 min, ice bath, peel. Top each container with a halved egg.',
+    ]
+  },
+  {
+    eyebrow:'Bonus · cold option',
+    title:'Cold Sesame Udon Noodle Salad',
+    meta:'~460 cal · 37g protein · no reheating needed · 4 meals',
+    ings:[
+      {n:'Udon noodles (fresh)',q:'400g'},
+      {n:'Chicken breast or rotisserie',q:'1.5 lbs'},
+      {n:'Shelled edamame (frozen)',q:'1 cup'},
+      {n:'Cucumber, julienned',q:'1 large'},
+      {n:'Low-sodium soy sauce',q:'3 tbsp'},
+      {n:'Sesame oil',q:'2 tbsp'},
+      {n:'Rice vinegar',q:'2 tbsp'},
+      {n:'Sriracha',q:'1 tbsp'},
+      {n:'Soft-boiled eggs',q:'4 eggs'},
+    ],
+    steps:[
+      'Cook udon per package. Immediately rinse under cold water. Shake dry.',
+      'Whisk soy sauce, sesame oil, rice vinegar, and sriracha into dressing.',
+      'Shred or slice chicken. Soft-boil eggs 7 min, ice bath, peel and halve.',
+      'Toss noodles with dressing, chicken, edamame, and cucumber.',
+      'Portion into 4 containers. Top each with egg. Stores 4 days cold.',
+    ]
+  }
+];
+
+const GROCERY = [
+  {cat:'Protein', id:'g01', n:'Chicken thighs, boneless skinless', q:'3 lbs'},
+  {cat:'Protein', id:'g02', n:'Ground beef 90/10', q:'2 lbs'},
+  {cat:'Protein', id:'g03', n:'Ground turkey 93/7', q:'2 lbs'},
+  {cat:'Protein', id:'g04', n:'Udon noodles (fresh)', q:'400g'},
+  {cat:'Protein', id:'g05', n:'Eggs', q:'2 dozen'},
+  {cat:'Dairy', id:'g06', n:'Non-fat Greek yogurt, plain', q:'32 oz × 2'},
+  {cat:'Dairy', id:'g07', n:'String cheese', q:'1 pack'},
+  {cat:'Dairy', id:'g08', n:'Cottage cheese (low-fat)', q:'16 oz'},
+  {cat:'Grains', id:'g09', n:'Jasmine or brown rice', q:'5 lb bag'},
+  {cat:'Grains', id:'g10', n:'Rice cakes (plain)', q:'1 pack'},
+  {cat:'Grains', id:'g11', n:'Rolled oats', q:'1 canister'},
+  {cat:'Produce', id:'g12', n:'Broccoli', q:'2 large crowns'},
+  {cat:'Produce', id:'g13', n:'Edamame, frozen shelled', q:'2 bags'},
+  {cat:'Produce', id:'g14', n:'Cucumber', q:'3'},
+  {cat:'Produce', id:'g15', n:'Green onions', q:'1 bunch'},
+  {cat:'Produce', id:'g16', n:'Fresh ginger', q:'1 knob'},
+  {cat:'Produce', id:'g17', n:'Garlic', q:'2 heads'},
+  {cat:'Produce', id:'g18', n:'Bananas', q:'1 bunch'},
+  {cat:'Produce', id:'g19', n:'Mixed berries, fresh or frozen', q:'2 bags'},
+  {cat:'Produce', id:'g20', n:'Thai chili peppers', q:'small bag'},
+  {cat:'Produce', id:'g21', n:'Fresh basil', q:'1 bunch'},
+  {cat:'Pantry', id:'g22', n:'Low-sodium soy sauce', q:'1 bottle'},
+  {cat:'Pantry', id:'g23', n:'Mirin', q:'1 bottle'},
+  {cat:'Pantry', id:'g24', n:'Sesame oil', q:'1 bottle'},
+  {cat:'Pantry', id:'g25', n:'Gochujang paste', q:'1 tub'},
+  {cat:'Pantry', id:'g26', n:'Fish sauce', q:'1 bottle'},
+  {cat:'Pantry', id:'g27', n:'Oyster sauce', q:'1 bottle'},
+  {cat:'Pantry', id:'g28', n:'Rice vinegar', q:'1 bottle'},
+  {cat:'Pantry', id:'g29', n:'Sriracha', q:'1 bottle'},
+  {cat:'Pantry', id:'g30', n:'Natural peanut butter', q:'1 jar'},
+  {cat:'Pantry', id:'g31', n:'Honey', q:'small jar'},
+  {cat:'Pantry', id:'g32', n:'Brown sugar', q:'small bag'},
+  {cat:'Pantry', id:'g33', n:'Kimchi', q:'1 jar'},
+  {cat:'Pantry', id:'g34', n:'Chia seeds', q:'1 bag'},
+  {cat:'Pantry', id:'g35', n:'Chili flakes', q:'1 jar'},
+];
+
+// ══════════════════════════════════════════════
+// STATE + PERSISTENCE
+// ══════════════════════════════════════════════
+
+const STORAGE_KEY = 'leanup_v2';
+let S = {
+  completedWorkouts:{}, checkedExercises:{}, checkedGrocery:{},
+  startDate: Date.now(), syncCode: null
+};
+
+function loadLocal() {
+  try { const d = localStorage.getItem(STORAGE_KEY); if(d) S = {...S, ...JSON.parse(d)}; } catch(e){}
+}
+function saveLocal() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(S)); } catch(e){}
+}
+loadLocal();
+
+// ══════════════════════════════════════════════
+// SYNC (JSONBin.io)
+// ══════════════════════════════════════════════
+
+const JSONBIN_BASE = 'https://api.jsonbin.io/v3/b';
+const JSONBIN_KEY = '$2a$10$placeholder'; // user will create their own
+
+async function apiPush(binId, data) {
+  const r = await fetch(`${JSONBIN_BASE}/${binId}`, {
+    method:'PUT',
+    headers:{'Content-Type':'application/json','X-Master-Key': S.jsonbinKey || ''},
+    body: JSON.stringify(data)
+  });
+  if(!r.ok) throw new Error('Push failed');
+}
+async function apiPull(binId) {
+  const r = await fetch(`${JSONBIN_BASE}/${binId}/latest`, {
+    headers:{'X-Master-Key': S.jsonbinKey || '', 'X-Bin-Meta':'false'}
+  });
+  if(!r.ok) throw new Error('Pull failed');
+  return r.json();
+}
+async function apiCreate(key) {
+  const r = await fetch(JSONBIN_BASE, {
+    method:'POST',
+    headers:{'Content-Type':'application/json','X-Master-Key':key,'X-Bin-Name':'leanup','X-Bin-Private':'true'},
+    body: JSON.stringify({completedWorkouts:{},checkedExercises:{},checkedGrocery:{},startDate:Date.now()})
+  });
+  if(!r.ok) throw new Error('Create failed');
+  const d = await r.json();
+  return d.metadata.id;
+}
+
+function showBadge(msg, type='') {
+  const b = document.getElementById('sync-badge');
+  b.textContent = msg; b.className = 'sync-badge show ' + type;
+  setTimeout(()=>{ b.className='sync-badge'; }, 2800);
+}
+function setSyncStatus(msg, type='') {
+  const el = document.getElementById('sync-status');
+  el.textContent = msg; el.className = 'modal-status ' + type;
+}
+
+function openSync() {
+  const m = document.getElementById('syncModal');
+  m.classList.add('open');
+  if(S.syncCode) {
+    document.getElementById('sync-setup-section').style.display='none';
+    document.getElementById('sync-current-section').style.display='block';
+    document.getElementById('sync-current-code').textContent = (S.jsonbinKey||'') + '::' + S.syncCode;
+  } else {
+    document.getElementById('sync-setup-section').style.display='block';
+    document.getElementById('sync-current-section').style.display='none';
+  }
+  setSyncStatus('');
+}
+function closeSync() {
+  document.getElementById('syncModal').classList.remove('open');
+}
+
+async function createSync() {
+  const key = prompt('Enter your JSONBin.io master key.\n\nGet one free at jsonbin.io → Sign up → API Keys.\nThis is stored only on your device.');
+  if(!key) return;
+  setSyncStatus('Creating sync bin…');
+  try {
+    const binId = await apiCreate(key.trim());
+    S.syncCode = binId; S.jsonbinKey = key.trim();
+    saveLocal();
+    document.getElementById('sync-setup-section').style.display='none';
+    document.getElementById('sync-current-section').style.display='block';
+    document.getElementById('sync-current-code').textContent = key.trim() + '::' + binId;
+    setSyncStatus('Created! Copy your code above.', 'ok');
+  } catch(e) { setSyncStatus('Failed — check your API key.','err'); }
+}
+
+async function connectSync() {
+  const raw = document.getElementById('sync-code-input').value.trim();
+  if(!raw.includes('::')) { setSyncStatus('Invalid code format — should be key::binId','err'); return; }
+  const [key, binId] = raw.split('::');
+  setSyncStatus('Connecting…');
+  try {
+    const data = await apiPull(binId.trim());
+    S = {...S, ...data, syncCode: binId.trim(), jsonbinKey: key.trim()};
+    saveLocal();
+    document.getElementById('sync-setup-section').style.display='none';
+    document.getElementById('sync-current-section').style.display='block';
+    document.getElementById('sync-current-code').textContent = raw;
+    setSyncStatus('Connected & synced!','ok');
+    updateDashboard(); buildWorkout(); buildStreakGrid();
+  } catch(e) { setSyncStatus('Failed — check the sync code.','err'); }
+}
+
+async function pushSync() {
+  if(!S.syncCode) return;
+  const btn = document.getElementById('syncBtn');
+  btn.classList.add('syncing');
+  setSyncStatus('Pushing…');
+  try {
+    await apiPush(S.syncCode, {completedWorkouts:S.completedWorkouts, checkedExercises:S.checkedExercises, checkedGrocery:S.checkedGrocery, startDate:S.startDate});
+    setSyncStatus('Pushed!','ok');
+    showBadge('✓ synced to cloud','ok');
+  } catch(e) { setSyncStatus('Push failed','err'); showBadge('Sync failed','err'); }
+  btn.classList.remove('syncing');
+}
+
+async function pullSync() {
+  if(!S.syncCode) return;
+  const btn = document.getElementById('syncBtn');
+  btn.classList.add('syncing');
+  setSyncStatus('Pulling…');
+  try {
+    const data = await apiPull(S.syncCode);
+    S = {...S, ...data};
+    saveLocal();
+    setSyncStatus('Pulled latest!','ok');
+    showBadge('✓ pulled from cloud','ok');
+    updateDashboard(); buildWorkout(); buildStreakGrid(); buildGroceryList(groceryCat);
+  } catch(e) { setSyncStatus('Pull failed','err'); }
+  btn.classList.remove('syncing');
+}
+
+function disconnectSync() {
+  if(!confirm('Disconnect sync? Your local progress stays.')) return;
+  S.syncCode = null; S.jsonbinKey = null;
+  saveLocal();
+  document.getElementById('sync-setup-section').style.display='block';
+  document.getElementById('sync-current-section').style.display='none';
+  setSyncStatus('Disconnected.','');
+}
+
+// ══════════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════════
+
+function goPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ══════════════════════════════════════════════
+// WORKOUT
+// ══════════════════════════════════════════════
+
+function getTodayIdx() {
+  const map=[6,0,1,2,3,4,5]; // Sun=0 → idx6, Mon=1 → idx0...
+  return map[new Date().getDay()];
+}
+
+function buildWorkout() {
+  const container = document.getElementById('workout-list');
+  const todayIdx = getTodayIdx();
+  container.innerHTML = DAYS.map((d,i) => {
+    const isToday = i===todayIdx;
+    const isDone = !!S.completedWorkouts[d.day];
+    return `
+    <div class="day-card ${isToday?'today-card':''} ${d.isRest?'rest-card':''} ${isDone&&!d.isRest?'done-card':''}" id="wc-${i}">
+      <div class="day-header" onclick="toggleDayCard(${i})">
+        <div class="day-left">
+          <div class="day-dot"></div>
+          <div>
+            <div class="day-label-sm">${d.day}${isToday?' · today':''}</div>
+            <div class="day-title-main">${d.title}</div>
+          </div>
+        </div>
+        <div class="day-right">
+          <span class="pill pill-${d.badge}">${d.label}</span>
+          <span class="chev">▼</span>
+        </div>
+      </div>
+      <div class="day-body">
+        ${d.groups.map(g=>`
+          <div class="ex-group">
+            <div class="ex-group-lbl">${g.lbl}</div>
+            ${g.exs.map((ex,ei)=>{
+              const k=`${d.day}-${ei}`;
+              const done=!!S.checkedExercises[k];
+              return `<div class="ex-row">
+                <div class="ex-chk ${done?'done':''}" onclick="toggleEx('${k}',this)"></div>
+                <div class="ex-info" id="exi-${k}">
+                  <div class="ex-name" style="${done?'text-decoration:line-through;color:var(--muted)':''}">${ex.n}</div>
+                  <div class="ex-detail">${ex.s}</div>
+                  ${ex.note?`<div class="ex-note">${ex.note}</div>`:''}
+                </div>
+              </div>`;
+            }).join('')}
+          </div>`).join('')}
+        <div class="cardio-strip">
+          <div class="cardio-icon">🪜</div>
+          <div>
+            <div class="cardio-title">Cardio</div>
+            <div class="cardio-sub">${d.cardio}</div>
+          </div>
+        </div>
+        ${!d.isRest?`<button class="done-btn ${isDone?'completed':''}" onclick="markDone('${d.day}',this)">${isDone?'✓ Workout complete':'Mark workout complete'}</button>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleDayCard(i) {
+  document.getElementById('wc-'+i).classList.toggle('open');
+}
+
+function toggleEx(k, el) {
+  S.checkedExercises[k] = !S.checkedExercises[k];
+  const done = S.checkedExercises[k];
+  el.classList.toggle('done', done);
+  const info = document.getElementById('exi-'+k);
+  if(info) {
+    info.querySelector('.ex-name').style.textDecoration = done?'line-through':'';
+    info.querySelector('.ex-name').style.color = done?'var(--muted)':'';
+  }
+  saveLocal();
+}
+
+function markDone(day, btn) {
+  S.completedWorkouts[day] = !S.completedWorkouts[day];
+  const done = S.completedWorkouts[day];
+  btn.classList.toggle('completed', done);
+  btn.textContent = done ? '✓ Workout complete' : 'Mark workout complete';
+  const card = btn.closest('.day-card');
+  if(card) card.classList.toggle('done-card', done);
+  saveLocal();
+  updateDashboard();
+  buildStreakGrid();
+}
+
+// ══════════════════════════════════════════════
+// TODAY CARD
+// ══════════════════════════════════════════════
+
+function buildTodayCard() {
+  const i = getTodayIdx();
+  const d = DAYS[i];
+  const wrap = document.getElementById('today-wrap');
+  const isDone = !!S.completedWorkouts[d.day];
+  wrap.innerHTML = `
+    <div class="day-card today-card ${d.isRest?'rest-card':''} open" style="margin-bottom:0">
+      <div class="day-header" onclick="this.parentElement.classList.toggle('open')">
+        <div class="day-left">
+          <div class="day-dot"></div>
+          <div>
+            <div class="day-label-sm">${d.day} · today</div>
+            <div class="day-title-main">${d.title}</div>
+          </div>
+        </div>
+        <div class="day-right">
+          <span class="pill pill-${d.badge}">${d.label}</span>
+          <span class="chev">▼</span>
+        </div>
+      </div>
+      <div class="day-body">
+        ${d.groups.length ? `
+          <div class="ex-group">
+            <div class="ex-group-lbl">${d.groups[0].lbl}</div>
+            ${d.groups[0].exs.slice(0,3).map(ex=>`
+              <div class="ex-row">
+                <div class="ex-info"><div class="ex-name">${ex.n}</div><div class="ex-detail">${ex.s}</div></div>
+              </div>`).join('')}
+            ${d.groups[0].exs.length>3?`<div style="font-size:12px;color:var(--muted);padding:6px 0">+${d.groups[0].exs.length-3} more — see Workout tab</div>`:''}
+          </div>` : ''}
+        <div class="cardio-strip">
+          <div class="cardio-icon">🪜</div>
+          <div><div class="cardio-title">Cardio</div><div class="cardio-sub">${d.cardio}</div></div>
+        </div>
+        ${!d.isRest?`<button class="done-btn ${isDone?'completed':''}" onclick="markDone('${d.day}',this);buildTodayCard()">${isDone?'✓ Workout complete':'Mark workout complete'}</button>`:''}
+      </div>
+    </div>`;
+}
+
+// ══════════════════════════════════════════════
+// DASHBOARD
+// ══════════════════════════════════════════════
+
+function buildStreakGrid() {
+  const grid = document.getElementById('streak-grid');
+  const todayIdx = getTodayIdx();
+  const labels = ['M','T','W','T','F','S','S'];
+  grid.innerHTML = DAYS.map((d,i)=>{
+    const done = !!S.completedWorkouts[d.day];
+    const isToday = i===todayIdx;
+    const isRest = !!d.isRest;
+    return `<div class="streak-day ${done?'done':''} ${isRest?'rest':''} ${isToday?'today':''}"
+      onclick="${isRest?'':''}" style="cursor:${isRest?'default':'pointer'}"
+      onclick="${isRest?'':` toggleStreak('${d.day}',this)`}">
+      <div class="sd-lbl">${labels[i]}</div>
+      <div class="sd-icon">${done?'✓':isRest?'~':'○'}</div>
+    </div>`;
+  }).join('');
+
+  // wire up click on non-rest days
+  grid.querySelectorAll('.streak-day:not(.rest)').forEach((el,i)=>{
+    const d = DAYS[i];
+    if(!d.isRest) el.addEventListener('click',()=>{ toggleStreak(d.day, el); });
+  });
+}
+
+function toggleStreak(day, el) {
+  S.completedWorkouts[day] = !S.completedWorkouts[day];
+  el.classList.toggle('done', !!S.completedWorkouts[day]);
+  el.querySelector('.sd-icon').textContent = S.completedWorkouts[day] ? '✓' : '○';
+  saveLocal(); updateDashboard();
+}
+
+function updateDashboard() {
+  const weekDays = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const wkDone = weekDays.filter(k=>S.completedWorkouts[k]).length;
+  document.getElementById('wk-ct').textContent = `${wkDone} / 6`;
+  document.getElementById('wk-bar').style.width = (wkDone/6*100)+'%';
+
+  const elapsed = Math.max(0, Math.floor((Date.now()-S.startDate)/(86400000)));
+  const left = Math.max(0, 49-elapsed);
+  document.getElementById('days-left').textContent = left;
+  const wk = Math.min(7, Math.floor(elapsed/7)+1);
+  document.getElementById('plan-ct').textContent = `Week ${wk} of 7`;
+  document.getElementById('plan-bar').style.width = Math.min(100,elapsed/49*100)+'%';
+}
+
+// ══════════════════════════════════════════════
+// MEALS
+// ══════════════════════════════════════════════
+
+function buildMeals() {
+  document.getElementById('meals-list').innerHTML = MEALS.map((m,i)=>`
+    <div class="meal-card" id="mc-${i}">
+      <div class="meal-header" onclick="toggleMeal(${i})">
+        <div>
+          <div class="meal-eyebrow">${m.eyebrow}</div>
+          <div class="meal-title">${m.title}</div>
+          <div class="meal-meta">${m.meta}</div>
+        </div>
+        <span class="chev">▼</span>
+      </div>
+      <div class="meal-body">
+        <div class="recipe-lbl">Ingredients</div>
+        ${m.ings.map(g=>`<div class="ing-row"><span>${g.n}</span><span class="ing-qty">${g.q}</span></div>`).join('')}
+        <div class="recipe-lbl">Steps</div>
+        ${m.steps.map((s,si)=>`<div class="step-row"><div class="step-n">${si+1}</div><div class="step-txt">${s}</div></div>`).join('')}
+      </div>
+    </div>`).join('');
+}
+
+function toggleMeal(i) { document.getElementById('mc-'+i).classList.toggle('open'); }
+
+// ══════════════════════════════════════════════
+// GROCERY
+// ══════════════════════════════════════════════
+
+let groceryCat = 'All';
+
+function buildGroceryFilters() {
+  const cats = ['All',...new Set(GROCERY.map(g=>g.cat))];
+  document.getElementById('groc-filters').innerHTML = cats.map(c=>`
+    <button class="gf-btn ${c===groceryCat?'on':''}" onclick="setGroceryCat('${c}',this)">${c}</button>`).join('');
+}
+
+function setGroceryCat(cat, btn) {
+  groceryCat = cat;
+  document.querySelectorAll('.gf-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  buildGroceryList(cat);
+}
+
+function buildGroceryList(filter) {
+  const cats = [...new Set(GROCERY.map(g=>g.cat))];
+  document.getElementById('groc-list').innerHTML = cats.map(cat=>{
+    if(filter!=='All' && cat!==filter) return '';
+    const items = GROCERY.filter(g=>g.cat===cat);
+    return `<div class="groc-cat-lbl">${cat}</div>` +
+      items.map(item=>`
+        <div class="groc-item ${S.checkedGrocery[item.id]?'chkd':''}" id="${item.id}" onclick="toggleGrocItem('${item.id}',this)">
+          <div class="g-chk"></div>
+          <div class="g-name">${item.n}</div>
+          <div class="g-qty">${item.q}</div>
+        </div>`).join('');
+  }).join('');
+}
+
+function toggleGrocItem(id, el) {
+  S.checkedGrocery[id] = !S.checkedGrocery[id];
+  el.classList.toggle('chkd', !!S.checkedGrocery[id]);
+  saveLocal();
+}
+function clearGrocery() { S.checkedGrocery={}; saveLocal(); buildGroceryList(groceryCat); }
+function checkAllGrocery() {
+  GROCERY.filter(g=>groceryCat==='All'||g.cat===groceryCat).forEach(g=>{S.checkedGrocery[g.id]=true;});
+  saveLocal(); buildGroceryList(groceryCat);
+}
+
+// ══════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════
+
+buildWorkout();
+buildTodayCard();
+buildStreakGrid();
+updateDashboard();
+buildMeals();
+buildGroceryFilters();
+buildGroceryList('All');
+</script>
+</body>
+</html>
